@@ -41,13 +41,13 @@ public class MeuSistemaLivraria implements SistemaLivrariaIndividual {
             }
         }
         return livrosEncontrados;
-
     }
 
     public void leituraFinalizada(String codigo) throws LivroNaoEncontradoException{
         for (Livro l: this.livros){
             if(l.getCodigo().equals(codigo)){
                 l.setLivroLido(true);
+                return;
             }
         }  throw new LivroNaoEncontradoException("Livro de código " + codigo + " não encontrado!");
     }
