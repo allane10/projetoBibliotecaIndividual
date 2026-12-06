@@ -16,7 +16,7 @@ public class TestaSistemaLivrariaIndividual {
         try {
             livros = gravador.recuperaLivros();
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(null, "Não foi possível recuperar os livros." +
+            JOptionPane.showMessageDialog(null, "Não foi possível recuperar os livros. " +
                     "Um novo arquivo será utilizado.");
         }
 
