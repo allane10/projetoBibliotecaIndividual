@@ -64,17 +64,14 @@ public class Livro {
     public String getDadosAdicionais(){
         return "";
     }
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Livro livro = (Livro) o;
-        return quantPaginas == livro.quantPaginas && livroLido == livro.livroLido &&
-                Objects.equals(codigo, livro.codigo) && Objects.equals(autor, livro.autor) &&
-                Objects.equals(titulo, livro.titulo);
+        return Objects.equals(codigo, livro.codigo);
     }
     @Override
     public int hashCode() {
-        return Objects.hash(codigo, autor, titulo, quantPaginas, livroLido);
+        return Objects.hashCode(codigo);
     }
 }
