@@ -20,14 +20,15 @@ public class TestaSistemaLivrariaIndividual {
                     "Um novo arquivo será utilizado.");
         }
 
-        MeuSistemaLivraria sistema = new MeuSistemaLivraria(livros);
+        SistemaLivrariaIndividual sistema = new MeuSistemaLivraria(livros);
 
         int opcao = -1;
 
         while (opcao != 0) {
             String menu =
                     """
-                    MENU MEU SISTEMA LIVRARIA
+                    MENU 
+                    MEU SISTEMA LIVRARIA
                     
                     1 - Cadastrar livro
                     2 - Cadastrar livro favorito
@@ -40,7 +41,7 @@ public class TestaSistemaLivrariaIndividual {
                     """;
 
             String entrada = JOptionPane.showInputDialog(menu);
-
+            //caso clique no "cancelar" ou no "x" retorna null
             if (entrada == null) {
                 opcao = 0;
             } else {
@@ -114,7 +115,8 @@ public class TestaSistemaLivrariaIndividual {
                     case 5:
                         //pesquisar livros não lidos
                         List<Livro> livrosNaoLidos = sistema.pesquisarLivrosLidosENaoLidos(false);
-
+                        //verifica se a lista de livrosNaoLidos se está vazia
+                        //poderia ser '.size() == 0'
                         if (livrosNaoLidos.isEmpty()) {
                             JOptionPane.showMessageDialog(null, "Nenhum livro 'não lido' encontrado.");
                         } else {
@@ -134,7 +136,7 @@ public class TestaSistemaLivrariaIndividual {
                         break;
 
                     case 7:
-                        List<Livro> livrosCadastrados = sistema.getLivros();
+                        List<Livro> livrosCadastrados = sistema.mostarLivrosCadastrados();
 
                         if (livrosCadastrados.isEmpty()) {
                             JOptionPane.showMessageDialog(null,
@@ -148,7 +150,7 @@ public class TestaSistemaLivrariaIndividual {
                     case 0:
                         // salvar os livros antes de sair
                         try {
-                            sistema.salvaLivros();
+                            gravador.gravarLivros(livros);
                             JOptionPane.showMessageDialog(null, "Dados salvos com sucesso. Programa encerrado!");
                         } catch (IOException e) {
                             JOptionPane.showMessageDialog(null, "Erro ao salvar os livros.");

@@ -52,12 +52,14 @@ public class Livro {
 
     @Override
     public String toString() {
-        return "Livro: " +
-                "codigo = " + codigo + '\'' +
-                ", autor = " + autor + '\'' +
-                ", título = " + titulo + '\'' +
-                ", quantidade de páginas = " + quantPaginas +
-                ", livro lido = " + livroLido;
+        return "{Livro: " +
+                "codigo = " + this.codigo + '\'' +
+                ", autor = " + this.autor + '\'' +
+                ", título = " + this.titulo + '\'' +
+                ", quantidade de páginas = " + this.quantPaginas +
+                ", livro lido = " + this.livroLido
+                + "\n}";
+
     }
     public String getDadosAdicionais(){
         return "";

@@ -72,15 +72,8 @@ public class MeuSistemaLivraria implements SistemaLivrariaIndividual {
             }
         }  throw new LivroNaoEncontradoException("Livro de código " + codigo + " não encontrado!");
     }
-    public List<Livro> getLivros(){
-        return this.livros;
-    }
-    //metodos para lidar com a persistência dos dados
-    public void recuperaLivros() throws IOException {
-        this.livros = this.gravador.recuperaLivros();
-    }
 
-    public void salvaLivros() throws IOException {
-        this.gravador.gravarLivros(this.livros);
+    public List<Livro> mostarLivrosCadastrados(){
+        return this.livros;
     }
 }
