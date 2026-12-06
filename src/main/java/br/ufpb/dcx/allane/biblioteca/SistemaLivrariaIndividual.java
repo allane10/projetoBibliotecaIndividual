@@ -1,6 +1,5 @@
 package br.ufpb.dcx.allane.biblioteca;
 
-import java.io.IOException;
 import java.util.List;
 
 public interface SistemaLivrariaIndividual {
