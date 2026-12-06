@@ -7,5 +7,4 @@ public interface SistemaLivrariaIndividual {
     public List<Livro> pesquisarLivrosPorAutor(String autor);
     public List<Livro> pesquisarLivrosLidosENaoLidos(boolean foiLido);
     public void leituraFinalizada(String codigo) throws LivroNaoEncontradoException;
-    //public String inicioFimLeitura(String codigo, String dataInicio, String dataFim);
 }

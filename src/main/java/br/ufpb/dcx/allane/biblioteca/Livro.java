@@ -59,6 +59,9 @@ public class Livro {
                 ", quantidade de páginas = " + quantPaginas +
                 ", livro lido = " + livroLido;
     }
+    public String getDadosAdicionais(){
+        return "";
+    }
 
     @Override
     public boolean equals(Object o) {

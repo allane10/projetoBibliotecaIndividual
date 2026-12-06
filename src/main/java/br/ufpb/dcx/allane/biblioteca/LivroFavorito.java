@@ -5,7 +5,7 @@ public class LivroFavorito extends Livro{
     private String motivo;
 
     public LivroFavorito(String codigo, String autor, String titulo, int quantPaginas, boolean livroLido, int nota, String motivo){
-        super(codigo, titulo, autor, quantPaginas, livroLido);
+        super(codigo, autor, titulo, quantPaginas, livroLido);
         this.nota = nota;
         this.motivo = motivo;
     }
@@ -23,11 +23,7 @@ public class LivroFavorito extends Livro{
     }
 
     @Override
-    public String toString() {
-        return "LivroFavorito{" +
-                super.toString() +
-                "nota =" + nota +
-                ", motivo ='" + motivo + '\'' +
-                '}';
+    public String getDadosAdicionais() {
+        return "###" + this.nota + "###" + this.motivo;
     }
 }
