@@ -21,7 +21,9 @@ public class TestaSistemaLivrariaIndividual {
         }
 
         SistemaLivrariaIndividual sistema = new MeuSistemaLivraria(livros);
-
+        //criando livros diretamente sem o menu e o usuário:
+        //Livro livro1 = new Livro("001", "Machado", "Dom Casmurro", 256, true);
+        //LivroFavorito livro2 = new LivroFavorito("002F", "Clarice", "A Hora da Estrela", 96, false, 5, "Ótimo livro");
         int opcao = -1;
 
         while (opcao != 0) {
@@ -54,7 +56,13 @@ public class TestaSistemaLivrariaIndividual {
                         String titulo = JOptionPane.showInputDialog("Digite o título:");
                         int quantPaginas = Integer.parseInt(
                                 JOptionPane.showInputDialog("Digite a quantidade de páginas:"));
-                        boolean foiLido = Boolean.parseBoolean(JOptionPane.showInputDialog("O livro já foi lido? (se sim, digite 'true'. Se não, 'false'): "));
+                        String livroFoiLido = JOptionPane.showInputDialog("O livro já foi lido? (digite sim ou não): ");
+                        boolean foiLido;
+                        if (livroFoiLido.equalsIgnoreCase("sim")){
+                            foiLido = true;
+                        } else {
+                            foiLido = false;
+                        }
 
                         try {
                             sistema.cadastrarLivro(codigo, autor, titulo, quantPaginas, foiLido);
